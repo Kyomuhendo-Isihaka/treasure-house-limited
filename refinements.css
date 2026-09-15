@@ -1,0 +1,67 @@
+/* Navigation, typography and section choreography. */
+.projects, .industries, .quotation { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.quotation form { border: 1px solid var(--line); }
+.floating-whatsapp { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 58px; height: 58px; padding: 13px; border: 1px solid #ffffff70; border-radius: 50%; background: #128c4e; color: white; box-shadow: 0 6px 24px #17233330; transition: transform .25s, background .25s; }
+.floating-whatsapp svg { width: 100%; height: 100%; }
+.floating-whatsapp:hover { transform: translateY(-4px); background: #0b7540; }
+@media(max-width:760px) { .floating-whatsapp { width: 52px; height: 52px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); padding: 11px; } }
+:root { --display: 'Barlow Condensed', 'Arial Narrow', sans-serif; --nav-height: 88px; }
+html { scroll-padding-top: calc(var(--nav-height) + 20px); }
+.header { position: sticky; top: 0; height: var(--nav-height); background: #ffffff; backdrop-filter: blur(16px); box-shadow: 0 3px 20px #17233308; }
+.brand { font-family: var(--body); }
+.header nav { font-size: 14px; }
+.hero { min-height: calc(100svh - var(--nav-height)); }
+h1 { font-size: clamp(64px, 6.6vw, 102px); font-weight: 600; line-height: .98; letter-spacing: -1.8px; }
+h2 { font-size: clamp(43px, 4.4vw, 66px); font-weight: 600; line-height: 1.05; letter-spacing: -.7px; }
+h3 { font-size: 26px; font-weight: 600; letter-spacing: 0; }
+.hero-description { font-size: 16px; max-width: 405px; line-height: 1.8; }
+.section-heading>p, .project-intro>p, .about-copy>p:not(:first-child), .values p, .steps p, .capabilities p:not(.eyebrow) { font-size: 15px; }
+.service-card h3 { font-size: 25px; line-height: 1.15; }
+.service-card p { font-size: 14px; min-height: 100px; }
+.service-card button, .view-project { font-size: 13px; }
+.project-meta h3 { font-size: 30px; }
+.hero-actions .text-link, .text-link { font-size: 14px; }
+.image-project { font-size: 32px; }
+.eyebrow { font-size: 11px; }
+.form-head h3 { font-size: 28px; }
+label { font-size: 13px; }
+input, textarea, select { font-size: 14px; }
+.quote-intro h2 { font-size: clamp(48px, 4.8vw, 70px); }
+.testimonial h2 { font-size: 52px; }
+.industries h2 { font-size: 40px; }
+.reveal { transition: opacity .85s ease, translate .85s cubic-bezier(.2,.7,.2,1); }
+.js-motion .reveal:not(.visible) { translate: 0 30px; }
+.service-card.reveal { transition: background .3s, opacity .75s var(--reveal-delay, 0ms), translate .75s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
+.steps .reveal { transition-delay: var(--reveal-delay, 0ms); }
+.section-heading h2, .section-heading>p { transition: opacity .8s, translate .8s cubic-bezier(.2,.7,.2,1); }
+.js-motion .section-heading:not(.visible) h2 { translate: 0 15px; }
+.section-heading>p { transition-delay: .14s; }
+.section-arrival { animation: section-arrival .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes section-arrival { from { opacity: .55; } to { opacity: 1; } }
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference) {
+  .scroll-enabled .project-sticky { top: var(--nav-height); height: calc(100vh - var(--nav-height)); padding-top: 35px; padding-bottom: 25px; }
+  .scroll-enabled .project-picture { height: clamp(180px, 32vh, 370px); }
+}
+@media(max-width:1100px) { :root { --nav-height: 82px; } .hero-actions { gap: 20px; } }
+@media(max-width:760px) {
+  :root { --nav-height: 78px; }
+  .header nav { top: var(--nav-height); max-height: calc(100svh - var(--nav-height)); overflow-y: auto; }
+  h1 { font-size: clamp(56px, 13.5vw, 84px); letter-spacing: -.8px; }
+  h2 { font-size: 44px; }
+  .hero-description { font-size: 15px; }
+  .hero-actions .text-link { font-size: 12px; }
+  .hero-actions .button { font-size: 12px; gap: 14px; }
+  .service-card h3 { font-size: 24px; }
+  .service-card p { min-height: 125px; }
+  .steps h3 { font-size: 26px; }
+  .projects .section-heading h2 { font-size: 43px; }
+  .project-meta h3 { font-size: 29px; }
+  input, textarea, select { font-size: 16px; }
+  .testimonial h2 { font-size: 46px; }
+  #architecture { width: 185px; height: 155px; bottom: 40px; right: -15px; opacity: .12; }
+}
+@media(max-width:380px) { .service-card p { min-height: 0; } .hero-actions { gap: 14px; } }
+@media(prefers-reduced-motion:reduce) {
+  .section-arrival { animation: none; }
+  .section-heading h2, .section-heading>p { translate: none!important; }
+}
