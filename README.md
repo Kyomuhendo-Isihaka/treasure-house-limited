@@ -36,3 +36,8 @@ Verified in headless Edge using Playwright at viewport widths 360, 390, 768 and 
 Built-in imagegen tool. Final web asset: `assets/hero.webp`; original: `assets/hero.png`.
 
 Prompt: “Use case: photorealistic-natural. Asset type: premium Ugandan construction company website hero photograph. Create a wide cinematic architectural photograph of a handsome modern two-storey commercial building under final stages of construction in northern Uganda. Warm terracotta brick, raw concrete columns, tall dark glass, clean angular flat roof and cantilever, scaffolding on one side, red earth foreground, tropical green trees in background, hazy warm late afternoon sky. Two small Ugandan Black African engineers in white hard hats and orange safety vests examining the building at lower right, authentic East African environment. Building fills frame, shot from ground looking slightly upward. Sophisticated architectural magazine photography, subdued earthy colors, sunlit highlights, crisp detail. No words, no signs, no watermark. Landscape 1536x1024. This is illustrative fictional construction, not a real project.”
+
+
+## Acceptance checks before handover
+
+Preview the site over HTTP and verify navigation, responsive layout and the optional Three.js experience. Confirm approved company details and ensure placeholder contact values are replaced before production. Check that enquiry links reach the intended recipient.
